@@ -1,0 +1,7 @@
+# Extra packages ONLY for rebuilding the documentation and screenshots.
+# The application itself does not need these.
+#   pip install -r docs/tools/requirements-docs.txt
+#   playwright install chromium
+playwright>=1.40
+Markdown>=3.5
+Pillow>=10.0

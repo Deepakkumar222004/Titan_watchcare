@@ -1,0 +1,6 @@
+# TITAN WATCHCARE - Python packages needed to RUN the application
+# Install with:  pip install -r requirements.txt
+streamlit>=1.50,<2.0
+pandas>=2.0
+plotly>=5.20
+Pillow>=10.0
