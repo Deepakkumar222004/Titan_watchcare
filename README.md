@@ -1,7 +1,7 @@
 # TITAN WATCHCARE
 
 **Intelligent Watch Service and Lifecycle Management Platform**
-A college final-year project built with **Python + Streamlit + MySQL** only.
+A college final-year project built with **Python + Streamlit + SQLite** only.
 
 > Independent student project for learning purposes. Not an official Titan Company product
 > and not connected to any Titan systems. "TITANS" is the project team's own logo.
@@ -22,8 +22,7 @@ A college final-year project built with **Python + Streamlit + MySQL** only.
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env            # Windows: copy .env.example .env   - then edit your MySQL password
-python init_db.py               # creates database, 9 tables and demo data
+python init_db.py               # optional: creates watchcare.db, 9 tables and demo data (app.py also does this automatically)
 streamlit run app.py            # opens http://localhost:8501
 ```
 
@@ -35,17 +34,17 @@ Demo logins (all demo emails end with `@watchcare.demo`):
 | Technician | ravi.tech@watchcare.demo | Tech@123 |
 | Customer | anita.customer@watchcare.demo | Customer@123 |
 
-Run the tests with `python -m pytest tests -v` (49 tests; MySQL must be running).
+Run the tests with `python -m pytest tests -v` (49 tests; runs against a temporary SQLite database).
 
 ## Project structure
 
 ```text
 app.py                  main Streamlit app (role routing)
-init_db.py              database initialisation (--reset, --no-seed)
+init_db.py              SQLite database initialisation (--reset, --no-seed) for watchcare.db
 modules/                db_connection, auth, dashboards, diagnosis, repair_tracking,
                         warranty, cost_estimation, spare_parts, delay_detection, utils
 database/               schema.sql, seed_data.sql, titan_watchcare_complete.sql
-tests/                  unit tests + MySQL integration tests
+tests/                  unit tests + SQLite integration tests
 assets/                 project logo
 uploads/                customer photos (created at runtime)
 docs/                   PDFs, ER_Diagram.png, editable Markdown, screenshots, doc tools
